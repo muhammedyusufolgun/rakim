@@ -1,5 +1,7 @@
 name: Rakim APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,3 +28,9 @@ jobs:
         with:
           name: Rakim
           path: Rakim.apk
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0-build-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" Rakim.apk --target "$GITHUB_SHA" --title "Rakım Ölçer $TAG" --notes "Android APK"
